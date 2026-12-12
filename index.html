@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b42332">
+  <title>Bucket Storage</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Bucket Storage, halaman utama">
+        <span class="brand-icon" aria-hidden="true">▤</span>
+        <span>Bucket Storage</span>
+      </a>
+
+      <button class="button button-primary sidebar-create" id="create-bucket-button" type="button">
+        <span aria-hidden="true">＋</span> Buat bucket
+      </button>
+
+      <div class="sidebar-label">BUCKET SAYA</div>
+      <nav id="bucket-list" class="bucket-list" aria-label="Daftar bucket"></nav>
+
+      <div class="storage-summary">
+        <span class="storage-summary-icon" aria-hidden="true">▤</span>
+        <div>
+          <strong>Total terpakai</strong>
+          <span id="storage-summary">0 MB di 0 bucket</span>
+        </div>
+      </div>
+
+      <div class="account-panel">
+        <span class="account-avatar" aria-hidden="true">U</span>
+        <span id="current-user-label" class="account-name"></span>
+        <button class="account-logout" id="logout-button" type="button" aria-label="Keluar" title="Keluar">↗</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header">
+        <span class="brand-icon" aria-hidden="true">▤</span>
+        <strong>Bucket Storage</strong>
+        <select id="mobile-bucket-select" aria-label="Pilih bucket">
+          <option value="">Pilih bucket</option>
+        </select>
+        <button class="button button-small button-outline" id="mobile-create-bucket" type="button">＋ Bucket</button>
+        <button class="button button-small button-outline mobile-logout" id="mobile-logout-button" type="button" aria-label="Keluar" title="Keluar">↗</button>
+      </header>
+      <div id="mobile-storage-summary" class="mobile-storage-summary"></div>
+
+      <section class="workspace">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RUANG PENYIMPANAN</p>
+            <h1 id="active-bucket-title">Pilih bucket</h1>
+            <nav id="breadcrumbs" class="breadcrumbs" aria-label="Lokasi folder"></nav>
+          </div>
+          <button class="button button-danger" id="delete-bucket-button" type="button" disabled>
+            Hapus bucket
+          </button>
+        </div>
+
+        <section class="toolbar" aria-label="Aksi penyimpanan">
+          <form id="search-form" class="search-form">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Cari nama..." autocomplete="off">
+            </label>
+            <select id="search-scope" aria-label="Cakupan pencarian">
+              <option value="active">Bucket aktif</option>
+              <option value="all">Semua bucket</option>
+            </select>
+            <button class="button button-outline" type="submit">Cari</button>
+          </form>
+          <div class="toolbar-actions">
+            <button class="button button-outline" id="create-folder-button" type="button" disabled>
+              <span aria-hidden="true">＋</span> Folder baru
+            </button>
+            <button class="button button-primary" id="upload-button" type="button" disabled>
+              <span aria-hidden="true">↑</span> Unggah file
+            </button>
+          </div>
+          <input id="file-input" type="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg" multiple hidden>
+        </section>
+
+        <div id="search-status" class="search-status" aria-live="polite"></div>
+        <section id="search-results-section" class="search-results-section" hidden>
+          <h2 id="search-results-title">Hasil pencarian</h2>
+          <div id="search-results"></div>
+        </section>
+
+        <section id="bucket-content">
+          <div class="drop-zone" id="drop-zone" tabindex="0">
+            <span class="drop-icon" aria-hidden="true">⇧</span>
+            <strong>Seret file ke sini untuk mengunggah</strong>
+            <span id="drop-location">Pilih bucket untuk mulai mengunggah file.</span>
+            <span class="drop-hint">PDF, DOCX, XLSX, JPG/JPEG · Maks. 10 MB per file</span>
+          </div>
+
+          <div id="upload-progress" class="upload-progress" hidden>
+            <div class="progress-label">
+              <span id="progress-message">Mengunggah file...</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <progress id="progress-bar" max="100" value="0">0%</progress>
+          </div>
+
+          <div class="file-panel">
+            <div class="file-panel-heading">
+              <h2>Isi folder</h2>
+              <span id="entry-count" class="entry-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="file-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Tipe</th>
+                    <th>Ukuran</th>
+                    <th>Tanggal diunggah</th>
+                    <th class="actions-heading">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="file-list"></tbody>
+              </table>
+            </div>
+            <div id="empty-state" class="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">▤</span>
+              <strong>Folder ini kosong.</strong>
+              <span>Unggah file atau buat folder baru.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Tutup">×</button>
+      <p class="eyebrow">BUCKET STORAGE</p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description" class="dialog-description"></p>
+      <form id="dialog-form">
+        <div id="dialog-field"></div>
+        <div id="dialog-actions" class="dialog-actions"></div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

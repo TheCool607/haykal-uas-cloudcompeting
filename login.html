@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#401721">
+  <title>Masuk · Bucket Storage</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-form-panel" aria-labelledby="auth-title">
+      <a class="auth-brand" href="/login.html" aria-label="Bucket Storage">
+        <span class="brand-icon" aria-hidden="true">▤</span>
+        <span>Bucket Storage</span>
+      </a>
+
+      <div class="auth-form-wrap">
+        <p class="eyebrow">RUANG KERJA DIGITAL KAMPUS</p>
+        <h1 id="auth-title">Simpan, kelola,<br>dan temukan.</h1>
+        <p id="auth-description" class="auth-description">Masuk untuk melanjutkan ke penyimpanan dokumen institusi.</p>
+
+        <div class="auth-switch" role="group" aria-label="Jenis autentikasi">
+          <button type="button" class="auth-switch-button active" data-auth-mode="login" aria-pressed="true">Masuk</button>
+          <button type="button" class="auth-switch-button" data-auth-mode="register" aria-pressed="false">Buat akun</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <label class="auth-label" for="username">Nama pengguna</label>
+          <input class="auth-input" id="username" name="username" type="text" required minlength="3" maxlength="32"
+            pattern="[A-Za-z0-9._-]{3,32}" autocomplete="username" placeholder="contoh: nama.pengguna">
+          <span class="auth-hint">3–32 karakter: huruf, angka, titik, garis bawah, atau tanda hubung.</span>
+
+          <label class="auth-label" for="password">Kata sandi</label>
+          <input class="auth-input" id="password" name="password" type="password" required minlength="1" maxlength="128"
+            autocomplete="current-password" placeholder="Masukkan kata sandi">
+
+          <div id="confirm-password-field" hidden>
+            <label class="auth-label" for="confirm-password">Ulangi kata sandi</label>
+            <input class="auth-input" id="confirm-password" name="confirm-password" type="password" minlength="8" maxlength="128"
+              autocomplete="new-password" placeholder="Ketik ulang kata sandi">
+          </div>
+
+          <p id="auth-error" class="auth-error" role="alert" hidden></p>
+          <button id="auth-submit" class="auth-submit" type="submit">
+            <span id="auth-submit-label">Masuk ke penyimpanan</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="auth-security-note">
+          <span aria-hidden="true">◆</span>
+          Kata sandi disimpan dalam bentuk hash. Seluruh akun berbagi ruang penyimpanan kampus.
+        </p>
+      </div>
+
+      <footer class="auth-footer">© Bucket Storage · Penyimpanan dokumen pendidikan</footer>
+    </section>
+
+    <aside class="auth-visual" aria-label="Ilustrasi penyimpanan dokumen">
+      <div class="auth-orbit auth-orbit-one"></div>
+      <div class="auth-orbit auth-orbit-two"></div>
+      <div class="auth-visual-content">
+        <div class="auth-visual-kicker"><span></span> SATU RUANG, SEMUA DOKUMEN</div>
+        <h2>Arsip kampus,<br><em>lebih tertata.</em></h2>
+        <p>Kelola dokumen akademik dan administrasi dalam satu ruang penyimpanan yang mudah dijelajahi.</p>
+
+        <div class="auth-preview" aria-hidden="true">
+          <div class="preview-topbar">
+            <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+            <span class="preview-caption">Ruang penyimpanan</span>
+          </div>
+          <div class="preview-breadcrumb">Bucket saya <span>›</span> Administrasi</div>
+          <div class="preview-file">
+            <span class="preview-file-icon folder-mark">▰</span>
+            <span><strong>Surat_Masuk</strong><small>12 dokumen</small></span>
+            <span class="preview-chevron">›</span>
+          </div>
+          <div class="preview-file">
+            <span class="preview-file-icon pdf-mark">PDF</span>
+            <span><strong>Laporan_Tahunan.pdf</strong><small>2.4 MB · Baru saja</small></span>
+            <span class="preview-check">✓</span>
+          </div>
+          <div class="preview-storage">
+            <span>Ruang tersimpan</span><strong>68%</strong>
+            <div><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-visual-footer"><span>TERORGANISIR</span><span>AMAN</span><span>TERHUBUNG</span></div>
+    </aside>
+  </main>
+</body>
+</html>
